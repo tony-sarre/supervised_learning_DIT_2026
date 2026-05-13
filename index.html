@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Explications détaillées — Cours Machine Learning DIT</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f8f6f2;
+  color: #1e1e1e;
+  font-size: 15.5px;
+  line-height: 1.85;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem 5rem;
+}
+h1 {
+  font-size: 26px;
+  color: #1a3558;
+  font-weight: 700;
+  border-bottom: 3px solid #1a3558;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+.subtitle { color: #666; font-size: 14px; margin-bottom: 2.5rem; font-style: italic; }
+
+/* CHAPTER */
+.chapter {
+  margin-top: 3rem;
+  margin-bottom: 0.5rem;
+}
+.chapter-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.ch1 .chapter-title { background: #1a3558; }
+.ch2 .chapter-title { background: #1e7a6a; }
+.ch3 .chapter-title { background: #c44a1e; }
+.chapter-title .ch-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Georgia', serif;
+  line-height: 1;
+}
+.chapter-title h2 {
+  font-size: 20px;
+  color: #fff;
+  font-weight: 700;
+}
+.chapter-title .ch-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* SLIDE BLOCK */
+.slide-block {
+  background: #fff;
+  border: 1px solid #e0dbd4;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.slide-header {
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e0dbd4;
+}
+.ch1 .slide-header { background: #edf2f9; color: #1a3558; }
+.ch2 .slide-header { background: #e8f5f2; color: #1e7a6a; }
+.ch3 .slide-header { background: #fdf0eb; color: #c44a1e; }
+.slide-body { padding: 1.5rem 2rem; }
+
+/* TYPOGRAPHY */
+.slide-body p { margin-bottom: 1rem; }
+.slide-body p:last-child { margin-bottom: 0; }
+.slide-body strong { font-weight: 700; color: #1e1e1e; }
+.slide-body em { font-style: italic; color: #444; }
+
+/* FORMULA */
+.formula {
+  background: #f0f4ff;
+  border: 1px solid #c5d0ee;
+  border-left: 4px solid #2a4a9e;
+  border-radius: 0 6px 6px 0;
+  padding: 1rem 1.4rem;
+  margin: 1rem 0;
+  font-family: 'Courier New', monospace;
+  font-size: 14.5px;
+  color: #1a2f6e;
+  line-height: 2;
+}
+.formula .flabel {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5a6fa8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-bottom: 6px;
+}
+.formula .main { font-size: 17px; font-weight: 700; }
+.formula .vars { font-size: 13.5px; color: #3a4f8a; margin-top: 4px; }
+
+/* BOXES */
+.box {
+  border-radius: 6px;
+  padding: 1rem 1.3rem;
+  margin: 1rem 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.box-def {
+  background: #f3f7fd;
+  border-left: 4px solid #2a5fa8;
+}
+.box-def .box-title { font-size: 11px; font-weight: 700; color: #2a5fa8; text-transform: uppercase; letter-spacing: 0.7px; display: block; margin-bottom: 5px; }
+.box-warn {
+  background: #fff5f2;
+  border-left: 4px solid #d04a1e;
+}
+.box-warn .box-title { font-size: 11px; font-weight: 700; color: #d04a1e; text-transform: uppercase; letter-spacing: 0.7px; display: block; margin-bottom: 5px; }
+.box-key {
+  background: #f0faf7;
+  border-left: 4px solid #1e8a72;
+}
+.box-key .box-title { font-size: 11px; font-weight: 700; color: #1e6a58; text-transform: uppercase; letter-spacing: 0.7px; display: block; margin-bottom: 5px; }
+.box-idea {
+  background: #faf6e8;
+  border: 1.5px dashed #c8a020;
+  border-radius: 6px;
+}
+.box-idea .box-title { font-size: 11px; font-weight: 700; color: #9a7810; text-transform: uppercase; letter-spacing: 0.7px; display: block; margin-bottom: 5px; }
+
+/* LISTS */
+.slide-body ul, .slide-body ol {
+  margin: 0.5rem 0 1rem 1.5rem;
+}
+.slide-body li { margin-bottom: 0.4rem; }
+.slide-body li::marker { color: #888; }
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 1rem 0;
+}
+th {
+  background: #1a3558;
+  color: #fff;
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+td { padding: 8px 14px; border-bottom: 1px solid #e8e4de; }
+tr:nth-child(even) td { background: #f8f5f0; }
+
+/* DIVIDER */
+hr { border: none; border-top: 2px solid #e0dbd4; margin: 2.5rem 0; }
+
+/* SLIDE NUMBER BADGE */
+.slide-num {
+  display: inline-block;
+  background: #e8e0d8;
+  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+  font-family: 'Courier New', monospace;
+  vertical-align: middle;
+}
+.ch1 .slide-num { background: #d8e5f7; color: #1a3558; }
+.ch2 .slide-num { background: #d5eeea; color: #1e6a58; }
+.ch3 .slide-num { background: #fde4d8; color: #c44a1e; }
+
+/* QUOTE */
+blockquote {
+  border-left: 3px solid #aaa;
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  color: #555;
+  font-style: italic;
+  background: #faf8f5;
+  border-radius: 0 4px 4px 0;
+}
+
+/* PAGE MARKER */
+.page-ref {
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+  float: right;
+  margin-top: 2px;
+}
+
+@media print {
+  body { font-size: 13px; padding: 1.5rem; }
+  .chapter-title { padding: 10px 14px; }
+}
+</style>
+</head>
+<body>
+
+<h1>Explications détaillées du cours — Machine Learning DIT</h1>
+<div class="subtitle">Basé sur les slides du cours · Tony Sarre · AIMS Sénégal · Master 1 · 2026</div>
+
+
+<!-- =========================================================
+     CHAPITRE 1 : QU'EST-CE QUE LE MACHINE LEARNING ?
+     ========================================================= -->
+<div class="chapter ch1">
+  <div class="chapter-title">
+    <div class="ch-num">I</div>
+    <div>
+      <h2>Qu'est-ce que le Machine Learning ?</h2>
+      <div class="ch-sub">Slides 4 à 17 — Définitions fondamentales, historique, types d'apprentissage</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5-6: IA -->
+  <div class="slide-block">
+    <div class="slide-header">Qu'est-ce que l'Intelligence Artificielle ? <span class="slide-num">Slides 5–6</span></div>
+    <div class="slide-body">
+      <p>Avant d'expliquer le Machine Learning, il est indispensable de poser le cadre plus large dans lequel il s'inscrit : <strong>l'Intelligence Artificielle (IA)</strong>. Le fondateur Marvin Minsky définit l'IA comme <em>la construction de programmes informatiques capables d'accomplir des tâches qui nécessitent des processus mentaux de haut niveau</em> : apprentissage perceptuel, organisation de la mémoire, raisonnement critique.</p>
+      <div class="box box-def">
+        <span class="box-title">Ce que dit vraiment cette définition</span>
+        L'IA ne cherche pas à remplacer l'humain, mais à reproduire <em>certaines capacités cognitives</em> dans un contexte précis. La notion clé est que ces tâches sont, pour l'instant, mieux réalisées par des êtres humains. L'IA est donc définie par rapport à un état actuel de la technologie, et non par un objectif absolu.
+      </div>
+      <p>Il faut retenir la <strong>hiérarchie</strong> illustrée dans le cours : l'IA est le domaine le plus large. À l'intérieur, on trouve le <strong>Machine Learning</strong> (sous-domaine de l'IA). À l'intérieur du ML, on trouve le <strong>Deep Learning</strong> (sous-domaine du ML, basé sur les réseaux de neurones profonds). Ce n'est donc pas la même chose : un modèle de ML peut exister sans être du Deep Learning.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 8-9: Définition ML -->
+  <div class="slide-block">
+    <div class="slide-header">Définition du Machine Learning <span class="slide-num">Slides 8–9</span></div>
+    <div class="slide-body">
+      <div class="box box-def">
+        <span class="box-title">Définition de Tom Mitchell (1998)</span>
+        « Un programme informatique apprend à partir d'une expérience E, concernant une tâche T et une mesure de performance P, si ses performances sur T, mesurées par P, s'améliorent avec l'expérience E. »
+      </div>
+      <p>Cette définition est précise et opérationnelle. Elle décompose tout problème de ML en trois composantes qu'il faut savoir identifier :</p>
+      <ul>
+        <li><strong>T — la Tâche :</strong> ce que le système doit accomplir (classer, prédire, jouer, filtrer…). C'est le problème concret à résoudre.</li>
+        <li><strong>E — l'Expérience :</strong> les données sur lesquelles le système s'entraîne. Sans données, pas d'apprentissage. La qualité et la quantité de E déterminent la qualité du modèle appris.</li>
+        <li><strong>P — la Performance :</strong> la mesure objective permettant de dire si le système s'est amélioré. Cette mesure doit être calculée sur de <em>nouvelles données</em>, jamais vues pendant l'entraînement.</li>
+      </ul>
+      <div class="box box-key">
+        <span class="box-title">Point critique à souligner</span>
+        La performance doit être évaluée sur de <strong>nouvelles données</strong>. Un modèle qui ne fait que mémoriser les données d'entraînement sans généraliser n'a rien « appris » au sens propre du terme. C'est la distinction fondamentale entre mémorisation et apprentissage.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10-12: Exemple historique -->
+  <div class="slide-block">
+    <div class="slide-header">Exemple historique — Le jeu de dames <span class="slide-num">Slides 10–12</span></div>
+    <div class="slide-body">
+      <p>Arthur Samuel, en 1959, a construit l'un des premiers programmes de Machine Learning, capable d'apprendre à jouer aux dames. Ce cas illustre parfaitement la définition de Mitchell, et il est pédagogiquement très puissant car il montre que le ML <em>précède</em> l'ère des ordinateurs modernes.</p>
+      <p>Le fonctionnement est le suivant : deux instances du programme s'affrontent avec des stratégies <em>aléatoires</em> au départ. Après chaque partie, le gagnant reçoit des « points ». Au fil des milliers de parties, le programme découvre par lui-même quelles positions sur le plateau conduisent à la victoire. Il n'a pas été programmé avec des règles stratégiques — il les a <strong>inférées de l'expérience</strong>.</p>
+      <p>Décortiquons avec la définition formelle :</p>
+      <ul>
+        <li><strong>T :</strong> jouer au jeu de dames</li>
+        <li><strong>E :</strong> milliers de parties jouées contre lui-même</li>
+        <li><strong>P :</strong> probabilité de gagner la prochaine partie (calculée sur de nouvelles parties, pas les parties d'entraînement)</li>
+      </ul>
+      <div class="box box-warn">
+        <span class="box-title">Insistez sur ce point</span>
+        La P (performance) se mesure obligatoirement sur de nouvelles parties que le programme n'a jamais jouées. Si on la mesure sur les parties passées, on ne sait pas si le programme a appris à jouer ou s'il a juste mémorisé ces parties précises. Cette distinction est le fondement de toute évaluation sérieuse en ML.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: Pourquoi important aujourd'hui -->
+  <div class="slide-block">
+    <div class="slide-header">Pourquoi le ML est-il central aujourd'hui ? <span class="slide-num">Slide 14</span></div>
+    <div class="slide-body">
+      <p>Le slide liste des applications modernes, mais l'enjeu pédagogique est de faire comprendre <em>pourquoi</em> ce domaine a explosé maintenant, et pas en 1959 quand Samuel l'a inventé. Trois facteurs expliquent cette explosion :</p>
+      <ul>
+        <li><strong>La disponibilité des données :</strong> internet, capteurs, smartphones génèrent des quantités colossales de données que les algorithmes de ML peuvent consommer. Sans données, les algorithmes restent théoriques.</li>
+        <li><strong>La puissance de calcul :</strong> les GPU (processeurs graphiques) permettent de faire tourner des modèles complexes en quelques heures, contre des mois ou des années dans les années 1990.</li>
+        <li><strong>La maturité algorithmique :</strong> des décennies de recherche ont produit des algorithmes robustes (réseaux de neurones, forêts aléatoires, SVM) qui fonctionnent bien sur des données réelles.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 16-17: Comment ça fonctionne / Types -->
+  <div class="slide-block">
+    <div class="slide-header">Comment fonctionne le ML — Les trois types d'apprentissage <span class="slide-num">Slides 16–17</span></div>
+    <div class="slide-body">
+      <p>Le ML fonctionne selon un principe itératif : la machine reçoit des données, fait une tentative, mesure son erreur, ajuste ses paramètres, et recommence. C'est un processus de <strong>correction progressive</strong>, pas une programmation directe de la bonne réponse.</p>
+      <p>Le cours distingue trois grandes familles d'apprentissage :</p>
+      <ul>
+        <li><strong>Apprentissage supervisé :</strong> on fournit à la machine des paires (question, réponse correcte). Elle apprend en comparant ses prédictions aux réponses connues. C'est le cas le plus courant en pratique. <em>Exemples : régression linéaire, régression logistique, arbres de décision.</em></li>
+        <li><strong>Apprentissage non supervisé :</strong> on fournit des données sans étiquettes. La machine doit trouver elle-même une structure cachée dans les données. <em>Exemples : clustering K-means, réduction de dimension PCA.</em></li>
+        <li><strong>Apprentissage par renforcement :</strong> la machine apprend en agissant dans un environnement et en recevant des récompenses ou punitions. C'est exactement ce que fait le programme de dames de Samuel. <em>Exemples : AlphaGo, voitures autonomes.</em></li>
+      </ul>
+      <div class="box box-key">
+        <span class="box-title">Pour le reste du cours</span>
+        Le cours se concentre exclusivement sur l'apprentissage <strong>supervisé</strong>, qui est de loin le plus utilisé dans les applications industrielles. Les deux autres types sont mentionnés pour la culture générale.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     CHAPITRE 2 : SUPERVISED LEARNING — RÉGRESSION
+     ========================================================= -->
+<div class="chapter ch2">
+  <div class="chapter-title">
+    <div class="ch-num">II</div>
+    <div>
+      <h2>Supervised Learning — Régression</h2>
+      <div class="ch-sub">Slides 18 à 56 — Régression linéaire simple, descente de gradient, régression multiple, scaling</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 18-21: Principe supervisé -->
+  <div class="slide-block">
+    <div class="slide-header">Apprentissage supervisé — Principe général <span class="slide-num">Slides 18–21</span></div>
+    <div class="slide-body">
+      <p>L'apprentissage supervisé est qualifié de « supervisé » parce que, lors de l'entraînement, on fournit à la machine non seulement les données d'entrée, mais aussi les <strong>réponses correctes</strong> (les étiquettes). La machine est donc « supervisée » par ces réponses exactement comme un élève qui révise avec un corrigé.</p>
+      <p>Les données sont structurées en paires <strong>(X, y)</strong> :</p>
+      <ul>
+        <li><strong>X</strong> est la matrice des entrées (features). Chaque ligne représente un exemple, chaque colonne une caractéristique mesurée. Par exemple, pour des maisons : taille, nombre de chambres, étage, distance aux commerces.</li>
+        <li><strong>y</strong> est le vecteur des sorties (labels). Pour chaque exemple, on connaît la valeur cible : le prix de la maison correspondante.</li>
+      </ul>
+      <p>L'objectif est d'apprendre une <strong>fonction f</strong> telle que f(X) ≈ y. Après l'entraînement, cette fonction sera utilisée pour prédire y sur de nouveaux X jamais vus.</p>
+      <p>Selon la nature de y, on distingue deux grands types de problèmes supervisés :</p>
+      <ul>
+        <li><strong>Régression :</strong> y est une valeur numérique continue. On prédit un nombre (prix, température, durée…).</li>
+        <li><strong>Classification :</strong> y est une catégorie discrète. On prédit une classe parmi un ensemble fini (spam/non-spam, chat/chien, maladie/sain…).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 23-25: Principe régression -->
+  <div class="slide-block">
+    <div class="slide-header">Régression linéaire — Intuition géométrique <span class="slide-num">Slides 23–25</span></div>
+    <div class="slide-body">
+      <p>La régression linéaire est le modèle le plus simple de l'apprentissage supervisé. Son idée est d'ajuster une <strong>droite</strong> qui « colle » au mieux à un nuage de points (les données d'entraînement). Cette droite devient ensuite le modèle de prédiction.</p>
+      <p>Prenons le cas d'une maison dont on cherche à prédire le prix à partir de la surface. On dispose de nombreuses maisons dont on connaît à la fois la surface et le prix. Si on trace ces données sur un graphique (surface en abscisse, prix en ordonnée), on obtient un nuage de points. La régression linéaire cherche la droite qui passe au plus près de tous ces points.</p>
+      <div class="formula">
+        <span class="flabel">Équation de la droite de régression</span>
+        <span class="main">Prix = a × Surface + b</span>
+        <div class="vars">
+          a = coefficient directeur (la pente) — de combien le prix augmente quand la surface augmente d'une unité<br>
+          b = ordonnée à l'origine (le biais) — le prix théorique quand la surface est nulle
+        </div>
+      </div>
+      <p>Une fois la droite trouvée (c'est-à-dire une fois <em>a</em> et <em>b</em> déterminés), pour prédire le prix d'une nouvelle maison de 120 m², il suffit de remplacer dans la formule. C'est la phase de <strong>prédiction</strong>, distincte de la phase d'<strong>entraînement</strong>.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 26-28: Formule ŷ -->
+  <div class="slide-block">
+    <div class="slide-header">Formule officielle de la régression linéaire <span class="slide-num">Slides 26–28</span></div>
+    <div class="slide-body">
+      <p>La notation standard du cours utilise des lettres différentes de l'intuition géométrique, mais il s'agit du même concept :</p>
+      <div class="formula">
+        <span class="flabel">Modèle de régression linéaire</span>
+        <span class="main">ŷ = w · x + b</span>
+        <div class="vars">
+          ŷ (y chapeau) = valeur prédite par le modèle. Différent de y, la vraie valeur.<br>
+          x = valeur d'entrée (une observation, une feature)<br>
+          w = weight (poids) — correspond au coefficient directeur a<br>
+          b = bias (biais) — correspond à l'ordonnée à l'origine
+        </div>
+      </div>
+      <p>La distinction entre <strong>ŷ (prédit)</strong> et <strong>y (réel)</strong> est fondamentale. Le modèle produit ŷ ; la vraie valeur y existe dans les données d'entraînement. L'écart (y − ŷ) est l'erreur du modèle pour cet exemple.</p>
+      <div class="box box-def">
+        <span class="box-title">Pourquoi ce modèle est interprétable</span>
+        Chaque paramètre a une signification concrète. Si w = 2500, cela signifie : « chaque mètre carré supplémentaire ajoute 2500 € au prix prédit ». Cette interprétabilité est une force majeure de la régression linéaire par rapport à des modèles plus complexes comme les réseaux de neurones.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 29-30: Fonction de coût -->
+  <div class="slide-block">
+    <div class="slide-header">Fonction de coût — Mesurer l'erreur du modèle <span class="slide-num">Slides 29–30</span></div>
+    <div class="slide-body">
+      <p>Une fois qu'on a un modèle ŷ = wx + b, on a besoin d'un moyen de <em>mesurer à quel point il se trompe</em> sur l'ensemble des données d'entraînement. C'est le rôle de la <strong>fonction de coût</strong>, notée J(w, b).</p>
+      <p>Pour chaque exemple d'entraînement, l'erreur individuelle est (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾). On élève au carré pour deux raisons : d'abord pour que les erreurs positives et négatives ne s'annulent pas, ensuite pour pénaliser plus sévèrement les grandes erreurs que les petites.</p>
+      <div class="formula">
+        <span class="flabel">Mean Squared Error — Erreur Quadratique Moyenne</span>
+        <span class="main">J(w, b) = (1/2m) · Σᵢ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾)²</span>
+        <div class="vars">
+          m = nombre total d'exemples dans les données d'entraînement<br>
+          ŷ⁽ⁱ⁾ = wx⁽ⁱ⁾ + b = prédiction du modèle pour l'exemple i<br>
+          y⁽ⁱ⁾ = vraie valeur de l'exemple i<br>
+          Le facteur 1/2 est une convention qui simplifie les calculs lors de la dérivation
+        </div>
+      </div>
+      <p>La fonction de coût agrège toutes les erreurs individuelles en un <strong>seul nombre scalaire</strong>. Plus ce nombre est petit, meilleur est le modèle. L'objectif de l'entraînement est donc de trouver les valeurs de w et b qui <strong>minimisent J(w, b)</strong>.</p>
+      <div class="box box-key">
+        <span class="box-title">Propriété géométrique importante</span>
+        Pour la régression linéaire avec la MSE, la fonction de coût est une <strong>parabole convexe</strong> (en 2D) ou une <strong>surface en forme de bol</strong> (en 3D avec w et b). Cette convexité garantit qu'il n'existe qu'<strong>un seul minimum global</strong> — aucun minimum local dans lequel l'algorithme pourrait rester coincé. C'est une propriété très favorable pour l'optimisation.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 31-38: Descente de gradient -->
+  <div class="slide-block">
+    <div class="slide-header">La Descente de Gradient — Comment le modèle apprend <span class="slide-num">Slides 31–38</span></div>
+    <div class="slide-body">
+      <p>On sait maintenant ce qu'il faut minimiser (J(w,b)). La question est : <em>comment</em> trouver les valeurs optimales de w et b ? La méthode utilisée est la <strong>descente de gradient</strong>.</p>
+      <p>Imaginez que la fonction de coût est un paysage montagneux et que vous vous trouvez quelque part sur ce paysage. Votre objectif est d'atteindre la vallée (le minimum). À chaque pas, vous regardez autour de vous et vous vous déplacez dans la direction qui <em>descend le plus vite</em>. C'est exactement ce que fait la descente de gradient, mais dans l'espace mathématique des paramètres w et b.</p>
+      <p>Plus formellement, le <strong>gradient</strong> est la dérivée partielle de J par rapport à chaque paramètre. Il indique la direction dans laquelle J augmente le plus vite. Pour aller vers le minimum, on se déplace dans la direction <em>opposée</em> au gradient.</p>
+      <div class="formula">
+        <span class="flabel">Règles de mise à jour des paramètres</span>
+        <span class="main">w := w − α · ∂J/∂w</span><br>
+        <span class="main">b := b − α · ∂J/∂b</span>
+        <div class="vars">
+          α (alpha) = taux d'apprentissage (learning rate) — contrôle la taille du pas<br>
+          ∂J/∂w = dérivée partielle de J par rapport à w = (1/m) · Σᵢ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾) · x⁽ⁱ⁾<br>
+          ∂J/∂b = dérivée partielle de J par rapport à b = (1/m) · Σᵢ (ŷ⁽ⁱ⁾ − y⁽ⁱ⁾)<br>
+          Les deux mises à jour doivent être faites <strong>simultanément</strong>
+        </div>
+      </div>
+      <p>Il est crucial que les mises à jour soient <strong>simultanées</strong> : on calcule les deux nouveaux paramètres en utilisant les anciennes valeurs, puis on les remplace ensemble. Si on met à jour w d'abord, le nouveau w biaisera le calcul du gradient de b.</p>
+
+      <p>Le <strong>taux d'apprentissage α</strong> est un hyperparamètre critique :</p>
+      <ul>
+        <li><strong>α trop grand :</strong> les pas sont trop grands, le modèle saute par-dessus le minimum et diverge. La fonction de coût oscille ou explose au lieu de converger.</li>
+        <li><strong>α trop petit :</strong> les pas sont minuscules, la convergence est extrêmement lente. L'algorithme finira par trouver le minimum mais après un très grand nombre d'itérations.</li>
+        <li><strong>α optimal :</strong> convergence rapide et stable vers le minimum. En pratique, on le choisit par essais/erreurs ou par méthodes automatiques.</li>
+      </ul>
+      <div class="box box-def">
+        <span class="box-title">Algorithme complet</span>
+        1. Initialiser w = 0 et b = 0 (ou valeurs aléatoires)<br>
+        2. Répéter jusqu'à convergence :<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• Calculer J(w, b) sur toutes les données<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• Calculer les gradients ∂J/∂w et ∂J/∂b<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;• Mettre à jour simultanément w et b<br>
+        3. Arrêter quand |J(t) − J(t-1)| &lt; ε (ex: 10⁻⁵)
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 41: Évaluation -->
+  <div class="slide-block">
+    <div class="slide-header">Évaluation du modèle de régression <span class="slide-num">Slide 41</span></div>
+    <div class="slide-body">
+      <p>Une fois le modèle entraîné, comment savoir s'il est bon ? Trois métriques complémentaires sont présentées :</p>
+      <p><strong>MSE (Mean Squared Error) :</strong> la moyenne des carrés des erreurs entre prédictions et vraies valeurs. Son unité est le carré de l'unité de y (si y est en euros, MSE est en euros²), ce qui la rend difficile à interpréter directement.</p>
+      <p><strong>RMSE (Root Mean Squared Error) :</strong> la racine carrée de la MSE. Elle est dans la même unité que y (en euros si y est en euros), ce qui facilite l'interprétation. Un RMSE de 15 000 € signifie que le modèle se trompe en moyenne d'environ 15 000 € sur le prix des maisons.</p>
+      <p><strong>R² (coefficient de détermination) :</strong> il mesure la proportion de la <em>variance</em> de y expliquée par le modèle. Sa formule est R² = 1 − (somme des erreurs au carré) / (variance totale de y).</p>
+      <ul>
+        <li>R² = 1 → le modèle prédit parfaitement, sans aucune erreur</li>
+        <li>R² = 0 → le modèle n'apporte rien par rapport à la simple moyenne de y</li>
+        <li>R² &lt; 0 → le modèle est pire que de prédire systématiquement la moyenne (cas pathologique)</li>
+      </ul>
+      <div class="box box-warn">
+        <span class="box-title">Attention : évaluer toujours sur les données de test</span>
+        Ces métriques doivent être calculées sur un jeu de données de <strong>test</strong>, distinct des données d'entraînement. Calculer R² sur les données d'entraînement ne mesure que la capacité du modèle à mémoriser, pas à généraliser.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 43-50: Régression multiple -->
+  <div class="slide-block">
+    <div class="slide-header">Régression linéaire multiple — Extension à n variables <span class="slide-num">Slides 43–50</span></div>
+    <div class="slide-body">
+      <p>La régression simple utilise une seule variable d'entrée x. Dans la pratique, les phénomènes réels dépendent de <em>plusieurs</em> variables simultanément. La <strong>régression linéaire multiple</strong> étend le modèle à n variables d'entrée.</p>
+      <p>Représentation des données : on a maintenant <em>m</em> exemples et chaque exemple est un vecteur de <em>n</em> features. L'ensemble des données forme une matrice X de dimensions m × n, où chaque ligne est un exemple et chaque colonne est une feature.</p>
+      <p>La notation x⁽ⁱ⁾ⱼ désigne la feature j de l'exemple i. L'exemple i lui-même est un vecteur ligne x⁽ⁱ⁾ = [x⁽ⁱ⁾₁, x⁽ⁱ⁾₂, …, x⁽ⁱ⁾ₙ].</p>
+      <div class="formula">
+        <span class="flabel">Fonction d'hypothèse généralisée</span>
+        <span class="main">hθ(x) = θ₀ + θ₁x₁ + θ₂x₂ + … + θₙxₙ</span>
+        <div class="vars">
+          θ₀ = biais (bias) — terme constant, indépendant des features<br>
+          θ₁, …, θₙ = poids de chaque feature — leur signe et leur magnitude indiquent l'influence de chaque variable<br>
+          Total : n + 1 paramètres à apprendre
+        </div>
+      </div>
+      <p>La descente de gradient s'applique de la même manière, mais simultanément sur tous les θⱼ. La mise à jour est la même formule, appliquée pour chaque j de 0 à n. L'algorithme est donc le même — il y a simplement plus de paramètres à optimiser en parallèle.</p>
+      <div class="box box-def">
+        <span class="box-title">Interprétation géométrique</span>
+        En régression simple, on ajuste une droite dans un espace 2D. En régression multiple avec 2 features, on ajuste un plan dans un espace 3D. Avec n features, on ajuste un hyperplan dans un espace de dimension n+1. On ne peut plus le visualiser, mais la logique mathématique est identique.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 51-55: Feature Scaling -->
+  <div class="slide-block">
+    <div class="slide-header">Feature Scaling — Prétraitement essentiel <span class="slide-num">Slides 51–55</span></div>
+    <div class="slide-body">
+      <p>Le feature scaling est l'un des prétraitements les plus importants avant d'appliquer la descente de gradient sur des données multivariées. Comprendre <em>pourquoi</em> il est nécessaire est plus important que de connaître les formules.</p>
+
+      <p><strong>Le problème :</strong> supposons que x₁ = surface (entre 10 000 m² et 100 000 m²) et x₂ = nombre de chambres (entre 1 et 5). Les deux features ont des <em>ordres de grandeur très différents</em>. Cela signifie que :</p>
+      <ul>
+        <li>θ₁ (associé à x₁) devra être très petit pour que θ₁ · x₁ reste dans une plage raisonnable</li>
+        <li>θ₂ (associé à x₂) peut être beaucoup plus grand</li>
+      </ul>
+      <p>Géométriquement, les courbes de niveau de la fonction de coût deviennent des <strong>ellipses très allongées</strong> dans la direction de θ₂. La descente de gradient, au lieu de descendre directement vers le minimum, zigzague dans des directions sub-optimales, nécessitant beaucoup plus d'itérations pour converger.</p>
+      <p>Après le scaling, les features ont des amplitudes comparables. Les courbes de niveau deviennent des <strong>cercles</strong> (ou ellipses peu allongées), et la descente de gradient converge directement et rapidement vers le minimum.</p>
+
+      <div class="formula">
+        <span class="flabel">Normalisation min-max — valeurs entre 0 et 1</span>
+        x' = (x − min(x)) / (max(x) − min(x))
+        <div class="vars">Conserve la forme de la distribution. Sensible aux outliers.</div>
+      </div>
+      <div class="formula">
+        <span class="flabel">Standardisation (z-score) — moyenne 0, écart-type 1</span>
+        x' = (x − μ) / σ
+        <div class="vars">μ = moyenne de la feature · σ = écart-type de la feature<br>Robuste aux outliers. Recommandée si la distribution est normale.</div>
+      </div>
+      <div class="box box-warn">
+        <span class="box-title">Règle importante</span>
+        Les paramètres de scaling (min, max, μ, σ) doivent être calculés <strong>uniquement sur les données d'entraînement</strong> et ensuite appliqués aux données de validation et de test. Ne jamais calculer ces statistiques sur toutes les données avant la division train/test — cela introduirait une fuite d'information (data leakage).
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 56: Choix du taux d'apprentissage -->
+  <div class="slide-block">
+    <div class="slide-header">Choisir le taux d'apprentissage α <span class="slide-num">Slide 56</span></div>
+    <div class="slide-body">
+      <p>Le taux d'apprentissage est l'un des hyperparamètres les plus importants et les plus délicats à choisir. Il ne se « calcule » pas — il se <strong>choisit par observation</strong> du comportement de la fonction de coût au fil des itérations.</p>
+      <p>La méthode conseillée est de tracer J en fonction du nombre d'itérations (la « learning curve »). Ce graphique doit montrer une courbe qui descend et se stabilise (plateau). Différents comportements indiquent différents problèmes :</p>
+      <ul>
+        <li><strong>Courbe qui descend régulièrement jusqu'à un plateau :</strong> α optimal, la convergence est correcte.</li>
+        <li><strong>Courbe qui descend mais très lentement :</strong> α trop petit. Augmentez α d'un facteur 3 ou 10.</li>
+        <li><strong>Courbe qui monte ou qui oscille :</strong> α trop grand. Réduisez α d'un facteur 10.</li>
+        <li><strong>Courbe qui diverge (explose) :</strong> α beaucoup trop grand. Réduisez drastiquement.</li>
+      </ul>
+      <p>Une stratégie pratique est de commencer par un α très petit (ex: 0.001), l'augmenter progressivement (0.003, 0.01, 0.03, 0.1…) jusqu'à observer une divergence, puis revenir à la dernière valeur stable.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     CHAPITRE 3 : SUPERVISED LEARNING — CLASSIFICATION
+     ========================================================= -->
+<div class="chapter ch3">
+  <div class="chapter-title">
+    <div class="ch-num">III</div>
+    <div>
+      <h2>Supervised Learning — Classification</h2>
+      <div class="ch-sub">Slides 57 à 84 — Régression logistique, frontière de décision, évaluation, modèles ensemblistes</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 58: Qu'est-ce que la classification -->
+  <div class="slide-block">
+    <div class="slide-header">Qu'est-ce que la classification ? <span class="slide-num">Slide 58</span></div>
+    <div class="slide-body">
+      <p>La classification est le second grand type de problèmes supervisés. Contrairement à la régression où l'on prédit une valeur numérique continue, la classification prédit à quelle <strong>catégorie discrète</strong> appartient un exemple.</p>
+      <p>La différence fondamentale réside dans la nature de la sortie y :</p>
+      <ul>
+        <li>En régression, y ∈ ℝ (un nombre réel quelconque)</li>
+        <li>En classification, y ∈ {c₁, c₂, …, cₖ} (un ensemble fini de classes)</li>
+      </ul>
+      <p>On distingue deux sous-types :</p>
+      <ul>
+        <li><strong>Classification binaire :</strong> deux classes possibles, encodées 0 et 1. C'est le cas le plus simple et le plus étudié. Exemples : spam/non-spam, malade/sain, fraude/légitime.</li>
+        <li><strong>Classification multi-classes :</strong> plus de deux classes. Exemples : reconnaissance de chiffres (0 à 9), classification de types de tumeurs (A, B, C, D), sentiment analysis (positif, neutre, négatif, mitigé).</li>
+      </ul>
+      <p>L'objectif est d'apprendre une fonction hθ(x) qui, pour tout nouvel exemple x, retourne la classe la plus probable.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 60-63: Lien entre classification et régression -->
+  <div class="slide-block">
+    <div class="slide-header">Pourquoi la régression linéaire échoue pour classifier <span class="slide-num">Slides 60–63</span></div>
+    <div class="slide-body">
+      <p>Cette partie est conceptuellement très importante : elle justifie l'existence de la régression logistique en montrant que la régression linéaire ne convient pas pour la classification, même si cela pourrait sembler tentant au premier abord.</p>
+      <p>Supposons un problème de classification binaire (y = 0 ou y = 1). On pourrait vouloir appliquer la régression linéaire et seuiller la prédiction : si ŷ ≥ 0.5, alors classe 1 ; sinon classe 0. Dans certains cas simples, cela fonctionnerait.</p>
+      <p>Mais ce système a un <strong>défaut structurel</strong> : la régression linéaire est fondamentalement conçue pour des sorties non bornées. Si on ajoute dans les données un exemple très éloigné (un cas extrême), la droite de régression va se décaler pour accommoder ce point. Ce déplacement va <strong>mal reclasser des exemples qui étaient correctement classifiés</strong> auparavant.</p>
+      <p>De plus, la sortie de la régression linéaire peut prendre n'importe quelle valeur réelle : −2, 0.3, 1.8, 5.7… Ces valeurs ne s'interprètent pas comme des probabilités. Une probabilité doit être dans [0, 1]. Si le modèle prédit 1.8, quelle classe cela représente-t-il ?</p>
+      <div class="box box-warn">
+        <span class="box-title">Conclusion de ce raisonnement</span>
+        On a besoin d'un modèle dont la sortie est <strong>bornée entre 0 et 1</strong>, interprétable comme une probabilité, et qui ne soit pas perturbé par les valeurs extrêmes. C'est précisément ce que fait la régression logistique via la fonction sigmoïde.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 64: Sigmoïde -->
+  <div class="slide-block">
+    <div class="slide-header">La fonction sigmoïde (logistique) <span class="slide-num">Slide 64</span></div>
+    <div class="slide-body">
+      <p>La fonction sigmoïde est le cœur de la régression logistique. Elle « écrase » n'importe quel nombre réel dans l'intervalle ouvert (0, 1), ce qui permet d'interpréter la sortie comme une probabilité.</p>
+      <div class="formula">
+        <span class="flabel">Fonction sigmoïde</span>
+        <span class="main">σ(z) = 1 / (1 + e⁻ᶻ)</span>
+        <div class="vars">
+          z = un nombre réel quelconque (la sortie de la combinaison linéaire θᵀx)<br><br>
+          Propriétés :<br>
+          • Si z → +∞ : e⁻ᶻ → 0, donc σ(z) → 1/(1+0) = 1<br>
+          • Si z → −∞ : e⁻ᶻ → +∞, donc σ(z) → 1/(+∞) = 0<br>
+          • Si z = 0   : e⁰ = 1, donc σ(0) = 1/(1+1) = 0.5
+        </div>
+      </div>
+      <p>La forme en S de la sigmoïde (d'où son nom) a une signification intuitive : pour des valeurs de z très négatives (exemple clairement négatif), la probabilité est proche de 0. Pour des valeurs très positives (exemple clairement positif), la probabilité est proche de 1. Dans la zone d'incertitude autour de 0, la probabilité est proche de 0.5.</p>
+      <div class="box box-key">
+        <span class="box-title">Interprétation probabiliste</span>
+        La sortie hθ(x) = σ(θᵀx) représente la probabilité estimée que l'exemple x appartienne à la classe 1, sachant les paramètres θ. On écrit formellement : hθ(x) = P(y = 1 | x ; θ). Ceci est fondamental : le modèle ne retourne pas directement une classe, mais une probabilité. La classe prédite est déduite de cette probabilité.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 65: Frontière de décision -->
+  <div class="slide-block">
+    <div class="slide-header">La frontière de décision <span class="slide-num">Slide 65</span></div>
+    <div class="slide-body">
+      <p>La <strong>frontière de décision</strong> est la ligne (ou surface) qui sépare l'espace des features en deux régions : celle où le modèle prédit la classe 1, et celle où il prédit la classe 0.</p>
+      <p>La règle de décision est simple :</p>
+      <ul>
+        <li>Si hθ(x) ≥ 0.5 → on prédit ŷ = 1 (classe positive)</li>
+        <li>Si hθ(x) &lt; 0.5 → on prédit ŷ = 0 (classe négative)</li>
+      </ul>
+      <p>La frontière correspond exactement à l'endroit où hθ(x) = 0.5, c'est-à-dire σ(θᵀx) = 0.5, ce qui se produit quand θᵀx = 0. La frontière de décision est donc définie par l'équation linéaire <strong>θ₀ + θ₁x₁ + θ₂x₂ + … = 0</strong>.</p>
+      <p>Pour une régression logistique standard (modèle linéaire), la frontière est toujours une droite (en 2D), un plan (en 3D) ou un hyperplan (en nD). Si le problème nécessite une frontière non-linéaire (cercle, courbe complexe), il faut soit ajouter des features polynomiales, soit utiliser un modèle plus complexe (réseau de neurones, SVM à noyau…).</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 66: Fonction de coût logistique -->
+  <div class="slide-block">
+    <div class="slide-header">Fonction de coût de la régression logistique — Log Loss <span class="slide-num">Slide 66</span></div>
+    <div class="slide-body">
+      <p>On ne peut pas utiliser la MSE pour la régression logistique. Si on le faisait avec la sigmoïde, la fonction de coût résultante ne serait plus convexe : elle aurait de nombreux minima locaux dans lesquels la descente de gradient pourrait se retrouver bloquée, ne trouvant jamais le minimum global optimal.</p>
+      <p>On utilise donc une autre fonction de coût spécifique à la classification binaire, appelée <strong>entropie croisée binaire</strong> (ou log loss) :</p>
+      <div class="formula">
+        <span class="flabel">Binary Cross-Entropy (Log Loss)</span>
+        <span class="main">J(θ) = −(1/m) · Σᵢ [ y⁽ⁱ⁾·log(hθ(x⁽ⁱ⁾)) + (1−y⁽ⁱ⁾)·log(1−hθ(x⁽ⁱ⁾)) ]</span>
+      </div>
+      <p>Pour comprendre intuitivement cette formule, décomposons les deux cas possibles :</p>
+      <ul>
+        <li><strong>Cas y = 1 (vrai positif) :</strong> le terme actif est −log(hθ(x)). Si le modèle prédit hθ(x) = 0.99 (très confiant et correct), le coût est −log(0.99) ≈ 0.01 (très faible). Si le modèle prédit hθ(x) = 0.01 (très confiant mais faux), le coût est −log(0.01) ≈ 4.6 (très élevé). La fonction punit donc très sévèrement les erreurs confiantes.</li>
+        <li><strong>Cas y = 0 (vrai négatif) :</strong> le terme actif est −log(1 − hθ(x)). Logique symétrique : on punit le modèle qui est très confiant en la classe 1 alors que c'est la classe 0.</li>
+      </ul>
+      <div class="box box-key">
+        <span class="box-title">Propriété clé</span>
+        Cette fonction de coût est <strong>convexe</strong> avec la sigmoïde. Elle garantit l'existence d'un unique minimum global, et la descente de gradient peut l'atteindre de façon fiable. C'est la justification mathématique profonde du choix de cette fonction de coût.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 67: Multi-classe -->
+  <div class="slide-block">
+    <div class="slide-header">Classification multi-classes — Stratégies OvA et OvO <span class="slide-num">Slide 67</span></div>
+    <div class="slide-body">
+      <p>La régression logistique dans sa formulation standard traite uniquement les problèmes binaires (2 classes). Pour étendre à C &gt; 2 classes, on utilise deux stratégies :</p>
+      <p><strong>One-vs-All (OvA) — Un contre tous :</strong> on entraîne C classifieurs binaires distincts. Le classifieur k répond à la question : « cet exemple appartient-il à la classe k, ou à l'une des autres classes ? » Pour un exemple donné, on fait tourner les C classifieurs et on choisit la classe pour laquelle le classifieur correspondant a retourné la probabilité la plus élevée.</p>
+      <p><strong>One-vs-One (OvO) — Un contre un :</strong> on entraîne un classifieur pour chaque paire possible de classes. Avec C classes, cela fait C(C−1)/2 classifieurs. Pour classifier un exemple, on lui fait « voter » pour une classe : chaque classifieur vote pour l'une des deux classes qu'il distingue, et la classe avec le plus de votes gagne.</p>
+      <p>En pratique, OvA est plus utilisé car il est computationnellement moins coûteux (C classifieurs vs C²/2). OvO peut être préféré dans des cas particuliers où les classes sont très déséquilibrées.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 68: Underfitting / Overfitting -->
+  <div class="slide-block">
+    <div class="slide-header">Underfitting et Overfitting — Le dilemme biais-variance <span class="slide-num">Slide 68</span></div>
+    <div class="slide-body">
+      <p>Ces deux concepts sont fondamentaux dans toute pratique du Machine Learning. Ils décrivent les deux façons dont un modèle peut « mal apprendre ».</p>
+      <p><strong>Underfitting (sous-ajustement) :</strong> le modèle est trop simple pour capturer la vraie complexité des données. Il fait des erreurs importantes à la fois sur les données d'entraînement ET sur les données de test. On dit que le modèle a un fort <strong>biais</strong> : il fait des hypothèses trop restrictives sur la forme de la relation entre X et y. Un modèle linéaire appliqué à des données qui suivent une relation quadratique, par exemple.</p>
+      <p><strong>Overfitting (sur-ajustement) :</strong> le modèle est trop complexe et s'adapte trop aux détails et au bruit des données d'entraînement. Il obtient d'excellents résultats sur les données d'entraînement (parfois 100% d'accuracy) mais performe très mal sur les données de test. On dit que le modèle a une forte <strong>variance</strong> : il est trop sensible aux fluctuations aléatoires des données d'entraînement et n'a pas appris la relation générale.</p>
+      <div class="formula">
+        <span class="flabel">Décomposition de l'erreur de généralisation</span>
+        Erreur totale = Biais² + Variance + Bruit irréductible
+        <div class="vars">
+          Biais = erreur due aux hypothèses trop rigides du modèle (underfitting)<br>
+          Variance = erreur due à la sensibilité aux données d'entraînement (overfitting)<br>
+          Bruit = erreur incompressible inhérente aux données (on ne peut pas l'éliminer)
+        </div>
+      </div>
+      <p><strong>Solutions contre l'overfitting :</strong></p>
+      <ul>
+        <li><strong>Régularisation L2 (Ridge) :</strong> ajoute une pénalité proportionnelle à la somme des carrés des paramètres θ. Force les paramètres à rester petits, ce qui réduit la complexité effective du modèle.</li>
+        <li><strong>Régularisation L1 (Lasso) :</strong> pénalise la somme des valeurs absolues des paramètres. Favorise la parcimonie en mettant exactement certains paramètres à zéro, réalisant ainsi une sélection automatique de features.</li>
+        <li><strong>Validation croisée k-fold :</strong> divise les données en k parties, utilise k−1 pour l'entraînement et 1 pour la validation, en rotation. Donne une estimation plus fiable de la performance de généralisation.</li>
+        <li><strong>Plus de données d'entraînement :</strong> en général, plus on a de données, moins le modèle peut overfit (il ne peut pas mémoriser autant d'exemples).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 69-70: Répartition / Validation croisée -->
+  <div class="slide-block">
+    <div class="slide-header">Répartition des données et validation croisée <span class="slide-num">Slides 69–70</span></div>
+    <div class="slide-body">
+      <p>La gestion correcte des données est l'une des compétences les plus importantes d'un praticien du ML. On divise systématiquement les données en trois ensembles distincts :</p>
+      <ul>
+        <li><strong>Ensemble d'entraînement (train set) :</strong> utilisé pour apprendre les paramètres du modèle (les θ). Typiquement 60 à 80% des données. C'est sur cet ensemble que l'algorithme de descente de gradient tourne.</li>
+        <li><strong>Ensemble de validation (validation set) :</strong> utilisé pour choisir les hyperparamètres (le taux d'apprentissage, le degré de régularisation, l'architecture du modèle…). On ne s'en sert pas pour apprendre les θ, mais pour comparer différentes configurations de modèles entre elles. Typiquement 10 à 20%.</li>
+        <li><strong>Ensemble de test (test set) :</strong> utilisé une seule fois, à la toute fin, pour estimer la performance réelle du modèle sur des données jamais vues. On ne doit y toucher qu'après avoir complètement finalisé toutes les décisions de modélisation. Typiquement 10 à 20%.</li>
+      </ul>
+      <p>La <strong>validation croisée k-fold</strong> est une amélioration de ce schéma : on divise les données en k parties égales. On entraîne k fois le modèle, chaque fois en utilisant une partie différente comme validation et les k−1 autres pour l'entraînement. La performance finale est la moyenne des k performances obtenues. Cela permet d'utiliser l'ensemble des données pour l'entraînement tout en maintenant une estimation fiable de la performance.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 71-72: Métriques classification -->
+  <div class="slide-block">
+    <div class="slide-header">Métriques d'évaluation pour la classification <span class="slide-num">Slides 71–72</span></div>
+    <div class="slide-body">
+      <p>L'accuracy (taux de bonnes prédictions) est intuitive mais insuffisante, surtout quand les classes sont déséquilibrées. Si 95% des emails sont légitimes, un modèle qui prédit toujours « non-spam » a 95% d'accuracy — mais il est complètement inutile.</p>
+      <p>La <strong>matrice de confusion</strong> est la base de toutes les métriques. Pour une classification binaire, elle contient 4 cases :</p>
+      <ul>
+        <li><strong>TP (True Positive) :</strong> le modèle prédit 1, la vraie réponse est 1. Bonne prédiction positive.</li>
+        <li><strong>TN (True Negative) :</strong> le modèle prédit 0, la vraie réponse est 0. Bonne prédiction négative.</li>
+        <li><strong>FP (False Positive) :</strong> le modèle prédit 1, mais la vraie réponse est 0. Fausse alarme. Erreur de type I.</li>
+        <li><strong>FN (False Negative) :</strong> le modèle prédit 0, mais la vraie réponse est 1. Raté. Erreur de type II.</li>
+      </ul>
+      <p>À partir de ces quatre valeurs, on dérive les métriques :</p>
+      <ul>
+        <li><strong>Accuracy = (TP + TN) / (TP + TN + FP + FN)</strong> — proportion globale de bonnes prédictions.</li>
+        <li><strong>Précision = TP / (TP + FP)</strong> — parmi les exemples prédit positifs, quelle proportion l'est vraiment ? Mesure la qualité des prédictions positives. Importante quand les faux positifs coûtent cher.</li>
+        <li><strong>Rappel (Recall / Sensibilité) = TP / (TP + FN)</strong> — parmi tous les vrais positifs, quelle proportion a été détectée ? Mesure la capacité à détecter tous les positifs. Crucial quand les faux négatifs coûtent cher (dépistage médical).</li>
+        <li><strong>F1-score = 2 · (Précision · Rappel) / (Précision + Rappel)</strong> — moyenne harmonique de la précision et du rappel. Utile quand les deux importent.</li>
+      </ul>
+      <p>La <strong>courbe ROC</strong> trace le taux de vrais positifs (TPR = Rappel) en fonction du taux de faux positifs (FPR) pour différentes valeurs du seuil de décision (au lieu du seuil fixe de 0.5). L'<strong>AUC</strong> (aire sous la courbe ROC) résume la performance en un seul nombre entre 0 et 1. Un AUC de 0.5 correspond à un classifieur aléatoire ; un AUC de 1.0 est parfait.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 73-75: Arbres de décision -->
+  <div class="slide-block">
+    <div class="slide-header">Arbres de décision — CART <span class="slide-num">Slides 73–75</span></div>
+    <div class="slide-body">
+      <p>Les arbres de décision sont une famille importante de modèles de classification (et de régression) qui fonctionnent selon un principe radicalement différent de la régression logistique : au lieu d'apprendre une combinaison linéaire des features, ils apprennent une <strong>suite de règles de décision hierarchiques</strong>.</p>
+      <p>L'algorithme <strong>CART (Classification and Regression Trees)</strong> construit l'arbre en cherchant, à chaque nœud, la meilleure coupure possible. Une « coupure » choisit une feature x_j et un seuil t_j et divise les données en deux groupes : ceux pour lesquels x_j ≤ t_j (branche gauche) et les autres (branche droite).</p>
+      <p>Pour choisir la meilleure coupure, CART utilise l'<strong>indice de Gini</strong>, qui mesure l'impureté d'un nœud :</p>
+      <div class="formula">
+        <span class="flabel">Indice de Gini d'un nœud t</span>
+        Gini(t) = 1 − Σₖ pₖ²
+        <div class="vars">
+          pₖ = proportion d'exemples de classe k dans le nœud t<br><br>
+          Cas extrêmes :<br>
+          • Nœud pur (tous de la même classe) : Gini = 1 − 1² = 0 (minimum, idéal)<br>
+          • Nœud aléatoire (équiréparti) : Gini = 1 − Σ(1/C)² = 1 − C·(1/C²) = (C−1)/C (maximum)
+        </div>
+      </div>
+      <p>La coupure optimale est celle qui minimise la <strong>moyenne pondérée des Gini des deux nœuds fils</strong> :</p>
+      <div class="formula">
+        Gini_split = (nL/n) · Gini(tL) + (nR/n) · Gini(tR)
+        <div class="vars">nL, nR = nombres d'exemples dans les nœuds gauche et droit · n = total</div>
+      </div>
+      <p>L'arbre est construit de façon récursive : on applique ce processus à chaque nœud fils jusqu'à atteindre un critère d'arrêt (profondeur maximale, trop peu d'exemples dans un nœud, ou Gini déjà nul). Pour prédire un nouvel exemple, on le fait descendre dans l'arbre en suivant les règles, jusqu'à atteindre une feuille, et on lui assigne la classe majoritaire de cette feuille.</p>
+      <div class="box box-warn">
+        <span class="box-title">Limitation majeure</span>
+        Un arbre de décision profond (sans contrainte de profondeur maximale) sera très sujet à l'overfitting : il peut créer une règle spécifique pour chaque exemple d'entraînement, avec une accuracy parfaite sur le train et une très mauvaise sur le test. C'est pourquoi on utilise en pratique des ensembles d'arbres (forêts aléatoires, boosting).
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 76-82: Forêts aléatoires, Bagging, Boosting -->
+  <div class="slide-block">
+    <div class="slide-header">Méthodes d'ensemble — Bagging, Forêts Aléatoires, Boosting <span class="slide-num">Slides 76–83</span></div>
+    <div class="slide-body">
+      <p>Les <strong>méthodes d'ensemble</strong> combinent plusieurs modèles (appelés « apprenants faibles » ou « weak learners ») pour produire un modèle plus robuste et plus précis. L'idée générale est que plusieurs modèles imparfaits mais diversifiés font collectivement moins d'erreurs qu'un seul modèle plus sophistiqué.</p>
+
+      <p><strong>Bagging (Bootstrap Aggregating) :</strong> technique fondamentale qui consiste à générer T sous-ensembles des données d'entraînement par tirage avec remise (bootstrap), entraîner un modèle indépendant sur chacun, puis agréger les prédictions par vote majoritaire (classification) ou moyenne (régression). Les modèles sont entraînés <em>en parallèle</em> et indépendamment. L'objectif principal est de réduire la variance.</p>
+
+      <p><strong>Forêt Aléatoire (Random Forest) :</strong> c'est un Bagging d'arbres de décision avec une dose supplémentaire de randomisation : à chaque nœud de chaque arbre, on ne considère qu'un <em>sous-ensemble aléatoire</em> de features (et non toutes les features). Ce double niveau de randomisation (bootstrap sur les exemples + sous-ensemble de features) force les arbres à être diversifiés entre eux. Des arbres diversifiés font des erreurs différentes, qui s'annulent lors de l'agrégation. La forêt aléatoire est robuste, peu sensible aux hyperparamètres, et donne en bonus une mesure d'importance des variables.</p>
+
+      <p><strong>Boosting :</strong> contrairement au Bagging, le Boosting construit les modèles de façon <em>séquentielle</em>. Chaque nouveau modèle se concentre sur les exemples que les modèles précédents ont mal classifiés. Dans le <strong>Gradient Boosting</strong>, à chaque étape on entraîne un nouvel arbre sur les résidus (erreurs) du modèle actuel, puis on l'ajoute au modèle avec un facteur η :</p>
+      <div class="formula">
+        <span class="flabel">Gradient Boosting — mise à jour du modèle</span>
+        fm(x) = fm−1(x) + η · hm(x)
+        <div class="vars">
+          fm−1 = modèle cumulatif après m−1 étapes<br>
+          hm = nouvel arbre entraîné sur les résidus de fm−1<br>
+          η ∈ (0, 1] = taux d'apprentissage, contrôle la contribution de chaque arbre<br>
+          Plus η est petit, plus chaque arbre a une faible influence (apprentissage lent mais robuste)
+        </div>
+      </div>
+
+      <table>
+        <tr>
+          <th>Caractéristique</th>
+          <th>Bagging / Random Forest</th>
+          <th>Boosting (Gradient Boosting)</th>
+        </tr>
+        <tr>
+          <td>Construction des arbres</td>
+          <td>Parallèle, indépendante</td>
+          <td>Séquentielle, chacun corrige le suivant</td>
+        </tr>
+        <tr>
+          <td>Objectif principal</td>
+          <td>Réduire la variance</td>
+          <td>Réduire le biais</td>
+        </tr>
+        <tr>
+          <td>Sensibilité au bruit</td>
+          <td>Robuste</td>
+          <td>Plus sensible (peut overfit si η trop grand)</td>
+        </tr>
+        <tr>
+          <td>Exemples connus</td>
+          <td>Random Forest</td>
+          <td>XGBoost, LightGBM, AdaBoost</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 78-79: Importance des variables -->
+  <div class="slide-block">
+    <div class="slide-header">Importance des variables dans les arbres et forêts <span class="slide-num">Slides 78–79</span></div>
+    <div class="slide-body">
+      <p>L'une des grandes forces des arbres de décision et des forêts aléatoires est leur capacité à fournir une <strong>mesure de l'importance de chaque feature</strong>. Cette information est précieuse pour la sélection de variables et l'interprétation du modèle.</p>
+      <p>Pour chaque feature x_j, on additionne tous les gains d'impureté (réductions du Gini) que cette feature a produits, sur tous les nœuds de tous les arbres de la forêt. Une feature utilisée fréquemment et qui produit de grandes réductions d'impureté a une importance élevée. On normalise ensuite pour que la somme des importances soit égale à 1.</p>
+      <div class="formula">
+        <span class="flabel">Feature Importance dans une Random Forest</span>
+        FI(xⱼ) = Σ (sur toutes les coupures sur xⱼ) ΔImpureté(t)
+        <div class="vars">Normalisée pour que Σⱼ FI(xⱼ) = 1</div>
+      </div>
+      <p>En pratique, on visualise les 10 à 15 features les plus importantes dans un graphique à barres horizontales. Cela permet d'identifier rapidement quelles variables sont pertinentes pour la prédiction, et quelles variables peuvent être supprimées pour simplifier le modèle sans perte significative de performance.</p>
+    </div>
+  </div>
+
+</div>
+
+<hr>
+<div style="font-size: 12px; color: #999; text-align: center; margin-top: 1rem;">
+  Document compilé à partir des slides du cours ML · Tony Sarre · DIT · AIMS Sénégal · 2026
+</div>
+
+</body>
+</html>
